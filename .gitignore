@@ -1,0 +1,12 @@
+.venv/
+sim_build/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+/flow/runs/
+/flow/*/runs/
+/flow/build/
+*.vcd
+*.fst
+results.xml
+obj_dir/
