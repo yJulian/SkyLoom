@@ -1,0 +1,4 @@
+`verilator_config
+// Compile the tile once and reuse it instead of flattening the array. This cuts
+// the build time of the 32x32 configuration by an order of magnitude.
+no_inline -module "pe_tile"
