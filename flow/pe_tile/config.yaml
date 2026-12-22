@@ -17,9 +17,13 @@ VERILOG_DEFINES: [SYNTHESIS]
 CLOCK_PORT: clk_i
 CLOCK_PERIOD: 12.5
 SYNTH_STRATEGY: AREA 0
+PNR_SDC_FILE: dir::tile.sdc
+SIGNOFF_SDC_FILE: dir::tile.sdc
+# delay cells are the smallest buffers and would be used for fanout trees
+EXTRA_EXCLUDED_CELLS: ["sky130_fd_sc_hd__clkdlybuf*"]
 FP_SIZING: absolute
-DIE_AREA: [0, 0, 460, 460]
-PL_TARGET_DENSITY_PCT: 74
+DIE_AREA: [0, 0, 480, 480]
+PL_TARGET_DENSITY_PCT: 70
 IO_PIN_ORDER_CFG: dir::pins.cfg
 # leave met5 to the parent for power straps
 RT_MAX_LAYER: met4

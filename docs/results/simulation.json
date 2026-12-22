@@ -1,0 +1,446 @@
+{
+ "throughput": [
+  {
+   "host": "tb_pengine_axi_top",
+   "dataflow": "WS",
+   "prec": "A8W4",
+   "shape": [
+    120,
+    128,
+    128
+   ],
+   "cold": {
+    "cycles": 2422,
+    "utilisation": 0.793,
+    "macs_per_cycle": 812
+   },
+   "warm": {
+    "cycles": 2358,
+    "utilisation": 0.814,
+    "macs_per_cycle": 834
+   }
+  },
+  {
+   "host": "tb_pengine_axi_top",
+   "dataflow": "WS",
+   "prec": "A4W4",
+   "shape": [
+    120,
+    256,
+    128
+   ],
+   "cold": {
+    "cycles": 2422,
+    "utilisation": 0.793,
+    "macs_per_cycle": 1624
+   },
+   "warm": {
+    "cycles": 2358,
+    "utilisation": 0.814,
+    "macs_per_cycle": 1668
+   }
+  },
+  {
+   "host": "tb_pengine_axi_top",
+   "dataflow": "WS",
+   "prec": "A2W2",
+   "shape": [
+    120,
+    512,
+    128
+   ],
+   "cold": {
+    "cycles": 2422,
+    "utilisation": 0.793,
+    "macs_per_cycle": 3247
+   },
+   "warm": {
+    "cycles": 2358,
+    "utilisation": 0.814,
+    "macs_per_cycle": 3335
+   }
+  },
+  {
+   "host": "tb_pengine_axi_top",
+   "dataflow": "WS",
+   "prec": "A1W1",
+   "shape": [
+    120,
+    1024,
+    128
+   ],
+   "cold": {
+    "cycles": 2422,
+    "utilisation": 0.793,
+    "macs_per_cycle": 6494
+   },
+   "warm": {
+    "cycles": 2358,
+    "utilisation": 0.814,
+    "macs_per_cycle": 6670
+   }
+  },
+  {
+   "host": "tb_pengine_axi_top",
+   "dataflow": "OS",
+   "prec": "A8W4",
+   "shape": [
+    128,
+    256,
+    128
+   ],
+   "cold": {
+    "cycles": 5018,
+    "utilisation": 0.816,
+    "macs_per_cycle": 836
+   },
+   "warm": {
+    "cycles": 4890,
+    "utilisation": 0.838,
+    "macs_per_cycle": 858
+   }
+  },
+  {
+   "host": "tb_pengine_axi_top",
+   "dataflow": "OS",
+   "prec": "A4W4",
+   "shape": [
+    128,
+    512,
+    128
+   ],
+   "cold": {
+    "cycles": 5018,
+    "utilisation": 0.816,
+    "macs_per_cycle": 1672
+   },
+   "warm": {
+    "cycles": 4890,
+    "utilisation": 0.838,
+    "macs_per_cycle": 1715
+   }
+  },
+  {
+   "host": "tb_pengine_axi_top",
+   "dataflow": "OS",
+   "prec": "A2W2",
+   "shape": [
+    128,
+    1024,
+    128
+   ],
+   "cold": {
+    "cycles": 5018,
+    "utilisation": 0.816,
+    "macs_per_cycle": 3343
+   },
+   "warm": {
+    "cycles": 4890,
+    "utilisation": 0.838,
+    "macs_per_cycle": 3431
+   }
+  },
+  {
+   "host": "tb_pengine_axi_top",
+   "dataflow": "OS",
+   "prec": "A1W1",
+   "shape": [
+    128,
+    2048,
+    128
+   ],
+   "cold": {
+    "cycles": 5018,
+    "utilisation": 0.816,
+    "macs_per_cycle": 6687
+   },
+   "warm": {
+    "cycles": 4890,
+    "utilisation": 0.838,
+    "macs_per_cycle": 6862
+   }
+  },
+  {
+   "host": "tb_pengine_pcie_top",
+   "dataflow": "WS",
+   "prec": "A8W4",
+   "shape": [
+    120,
+    128,
+    128
+   ],
+   "cold": {
+    "cycles": 2533,
+    "utilisation": 0.758,
+    "macs_per_cycle": 776
+   },
+   "warm": {
+    "cycles": 2453,
+    "utilisation": 0.783,
+    "macs_per_cycle": 802
+   }
+  },
+  {
+   "host": "tb_pengine_pcie_top",
+   "dataflow": "WS",
+   "prec": "A4W4",
+   "shape": [
+    120,
+    256,
+    128
+   ],
+   "cold": {
+    "cycles": 2533,
+    "utilisation": 0.758,
+    "macs_per_cycle": 1552
+   },
+   "warm": {
+    "cycles": 2453,
+    "utilisation": 0.783,
+    "macs_per_cycle": 1603
+   }
+  },
+  {
+   "host": "tb_pengine_pcie_top",
+   "dataflow": "WS",
+   "prec": "A2W2",
+   "shape": [
+    120,
+    512,
+    128
+   ],
+   "cold": {
+    "cycles": 2533,
+    "utilisation": 0.758,
+    "macs_per_cycle": 3105
+   },
+   "warm": {
+    "cycles": 2453,
+    "utilisation": 0.783,
+    "macs_per_cycle": 3206
+   }
+  },
+  {
+   "host": "tb_pengine_pcie_top",
+   "dataflow": "WS",
+   "prec": "A1W1",
+   "shape": [
+    120,
+    1024,
+    128
+   ],
+   "cold": {
+    "cycles": 2533,
+    "utilisation": 0.758,
+    "macs_per_cycle": 6209
+   },
+   "warm": {
+    "cycles": 2453,
+    "utilisation": 0.783,
+    "macs_per_cycle": 6412
+   }
+  },
+  {
+   "host": "tb_pengine_pcie_top",
+   "dataflow": "OS",
+   "prec": "A8W4",
+   "shape": [
+    128,
+    256,
+    128
+   ],
+   "cold": {
+    "cycles": 5119,
+    "utilisation": 0.8,
+    "macs_per_cycle": 819
+   },
+   "warm": {
+    "cycles": 4959,
+    "utilisation": 0.826,
+    "macs_per_cycle": 846
+   }
+  },
+  {
+   "host": "tb_pengine_pcie_top",
+   "dataflow": "OS",
+   "prec": "A4W4",
+   "shape": [
+    128,
+    512,
+    128
+   ],
+   "cold": {
+    "cycles": 5119,
+    "utilisation": 0.8,
+    "macs_per_cycle": 1639
+   },
+   "warm": {
+    "cycles": 4959,
+    "utilisation": 0.826,
+    "macs_per_cycle": 1692
+   }
+  },
+  {
+   "host": "tb_pengine_pcie_top",
+   "dataflow": "OS",
+   "prec": "A2W2",
+   "shape": [
+    128,
+    1024,
+    128
+   ],
+   "cold": {
+    "cycles": 5119,
+    "utilisation": 0.8,
+    "macs_per_cycle": 3277
+   },
+   "warm": {
+    "cycles": 4959,
+    "utilisation": 0.826,
+    "macs_per_cycle": 3383
+   }
+  },
+  {
+   "host": "tb_pengine_pcie_top",
+   "dataflow": "OS",
+   "prec": "A1W1",
+   "shape": [
+    128,
+    2048,
+    128
+   ],
+   "cold": {
+    "cycles": 5119,
+    "utilisation": 0.8,
+    "macs_per_cycle": 6555
+   },
+   "warm": {
+    "cycles": 4959,
+    "utilisation": 0.826,
+    "macs_per_cycle": 6766
+   }
+  }
+ ],
+ "inference": [
+  {
+   "model": "digits_a4w4",
+   "host": "tb_pengine_axi_top",
+   "accuracy": 0.9722,
+   "images": 360,
+   "macs": 568320,
+   "peak_macs_per_cycle": 2048,
+   "cold": {
+    "cycles": 1321,
+    "array": 360,
+    "rd_host": 66,
+    "rd_hbm": 48,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 149,
+    "store_busy": 744,
+    "macs_per_cycle": 430.2
+   },
+   "warm": {
+    "cycles": 1282,
+    "array": 360,
+    "rd_host": 60,
+    "rd_hbm": 0,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 63,
+    "store_busy": 744,
+    "macs_per_cycle": 443.3
+   }
+  },
+  {
+   "model": "digits_a2w2",
+   "host": "tb_pengine_axi_top",
+   "accuracy": 0.9667,
+   "images": 360,
+   "macs": 3102720,
+   "peak_macs_per_cycle": 4096,
+   "cold": {
+    "cycles": 3040,
+    "array": 1080,
+    "rd_host": 78,
+    "rd_hbm": 144,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 344,
+    "store_busy": 2227,
+    "macs_per_cycle": 1020.6
+   },
+   "warm": {
+    "cycles": 2998,
+    "array": 1080,
+    "rd_host": 60,
+    "rd_hbm": 0,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 63,
+    "store_busy": 2227,
+    "macs_per_cycle": 1034.9
+   }
+  },
+  {
+   "model": "digits_a4w4",
+   "host": "tb_pengine_pcie_top",
+   "accuracy": 0.9722,
+   "images": 360,
+   "macs": 568320,
+   "peak_macs_per_cycle": 2048,
+   "cold": {
+    "cycles": 1410,
+    "array": 360,
+    "rd_host": 66,
+    "rd_hbm": 48,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 182,
+    "store_busy": 803,
+    "macs_per_cycle": 403.1
+   },
+   "warm": {
+    "cycles": 1377,
+    "array": 360,
+    "rd_host": 60,
+    "rd_hbm": 0,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 99,
+    "store_busy": 803,
+    "macs_per_cycle": 412.7
+   }
+  },
+  {
+   "model": "digits_a2w2",
+   "host": "tb_pengine_pcie_top",
+   "accuracy": 0.9667,
+   "images": 360,
+   "macs": 3102720,
+   "peak_macs_per_cycle": 4096,
+   "cold": {
+    "cycles": 3129,
+    "array": 1080,
+    "rd_host": 78,
+    "rd_hbm": 144,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 382,
+    "store_busy": 2286,
+    "macs_per_cycle": 991.6
+   },
+   "warm": {
+    "cycles": 3093,
+    "array": 1080,
+    "rd_host": 60,
+    "rd_hbm": 0,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 99,
+    "store_busy": 2286,
+    "macs_per_cycle": 1003.1
+   }
+  }
+ ]
+}

@@ -214,6 +214,15 @@ module exec_unit
   assign idle_o   = arr_idle && p_q == P_IDLE;
 
 `ifndef SYNTHESIS
+  // The PE tile is timed with a two cycle path from its configuration
+  // registers. Control must trail a change by two cycles here; the skew stage
+  // of the array adds a third one before a PE uses it.
+  logic [1:0][3:0] cfg_hist;
+  always_ff @(posedge clk_i) begin
+    cfg_hist <= {cfg_hist[0], {ws_q, prec_q, uns_q}};
+    if (rst_ni && (a_valid_o || w_load_o || drain_start_o || res_valid_i))
+      assert (cfg_hist == {2{ws_q, prec_q, uns_q}}) else $error("configuration changed too late");
+  end
   always_ff @(posedge clk_i)
     if (rst_ni) begin
       assert (!(res_valid_i && (inflight_empty || t.nop))) else $error("result without tile");
