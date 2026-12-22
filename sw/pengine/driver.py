@@ -178,6 +178,24 @@ class Driver:
         return [np.concatenate([p[n] for p in packed]) for n in range(packed[0].shape[0])], len(planes)
 
     # --------------------------------------------------- accumulator handling
+    async def _place_tiles(self, acts):
+        """Places activation tiles [t, words, rows], each padded to whole beats.
+        Returns (address, beats per tile, words per tile)."""
+        align = max(1, self.g.beat_bytes // self.g.rows)
+        stride = L.ceil_div(acts.shape[1], align) * align
+        acts = np.pad(acts, ((0, 0), (0, stride - acts.shape[1]), (0, 0)))
+        addr, beats = await self.place(acts)
+        return addr, beats // acts.shape[0], stride
+
+    def _load_tile(self, prog, src, abuf, t):
+        """Fetches one tile right before its first use, so that the DMA runs
+        ahead of the array instead of delaying it."""
+        addr, beats, stride = src
+        g = self.g
+        prog.load(Buf.ABUF, (abuf + t * stride) * g.rows // g.beat_bytes,
+                  addr + t * beats * g.beat_bytes, beats)
+        prog.sync(Unit.LOAD, Unit.EXEC)
+
     async def _bias(self, prog, name, n, bias, half):
         """Makes bias vector n resident in the reserved rows of an accumulator
         half and returns its row address. Tiles read the bias from the half
@@ -252,23 +270,24 @@ class Driver:
             m = part.shape[1]
             if m0:
                 prog.sync(Unit.EXEC, Unit.LOAD)
-            addr, beats = await self.place(part)
-            prog.load(Buf.ABUF, 0, addr, beats)
-            prog.sync(Unit.LOAD, Unit.EXEC)
+            src = await self._place_tiles(part)
             for n, block in enumerate(blocks):
                 acc = self._acc_half(prog, tile)
                 row = None if bias is None else await self._bias(prog, key, n, bias, tile % 2)
                 wb = await self._weights(prog, (key, n), block)
-                self._ws_tiles(prog, prec, uns, 0, wb, acc, m, kt, planes, row)
+                self._ws_tiles(prog, prec, uns, 0, src[2], wb, acc, m, kt, planes, row,
+                               src if n == 0 else None)
                 out.append((m0, n, m, self._store_acc(prog, acc, m)))
                 tile += 1
         return out
 
-    def _ws_tiles(self, prog, prec, uns, abuf, wb, acc, m, kt, planes, bias_row):
+    def _ws_tiles(self, prog, prec, uns, abuf, stride, wb, acc, m, kt, planes, bias_row, src=None):
         assert bias_row is None or planes == 1, "bias would be scaled by the nibble shift"
         for pl in range(planes):
             for k in range(kt):
-                prog.exec(True, prec, abuf + k * m, wb + (pl * kt + k) * self.g.rows, acc, m,
+                if src and pl == 0:
+                    self._load_tile(prog, src, abuf, k)
+                prog.exec(True, prec, abuf + k * stride, wb + (pl * kt + k) * self.g.rows, acc, m,
                           a_unsigned=uns, accumulate=pl > 0 or k > 0, shl4=pl == 1 and k == 0,
                           bias=bias_row if pl == k == 0 else None)
 
@@ -294,20 +313,19 @@ class Driver:
         assert kc_al <= g.abuf_words, "K exceeds the ABUF"
         out, tile = [], 0
         per_load = g.abuf_words // kc_al
-        acts = np.pad(acts, ((0, 0), (0, kc_al - kc), (0, 0)))
         for m0 in range(0, mt, per_load):
             part = acts[m0:m0 + per_load]
             if m0:
                 prog.sync(Unit.EXEC, Unit.LOAD)
-            addr, beats = await self.place(part)
-            prog.load(Buf.ABUF, 0, addr, beats)
-            prog.sync(Unit.LOAD, Unit.EXEC)
+            src = await self._place_tiles(part)
             for n, block in enumerate(blocks):
                 for i in range(part.shape[0]):
                     rows = min(g.rows, a.shape[0] - (m0 + i) * g.rows)
                     acc = self._acc_half(prog, tile)
                     row = None if bias is None else await self._bias(prog, key, n, bias, tile % 2)
                     wb = await self._weights(prog, (key, n), block)
+                    if n == 0:
+                        self._load_tile(prog, src, 0, i)
                     for pl in range(planes):
                         prog.exec(False, prec, i * kc_al, wb + pl * kc, acc, kc, nrows=rows,
                                   a_unsigned=uns, accumulate=pl > 0, shl4=pl == 1, bias=row)
@@ -332,13 +350,11 @@ class Driver:
         assert m <= self.half_rows
         self.heap = self.heap0
         prog = Program()
-        align = max(1, g.beat_bytes // g.rows)
 
         acts = L.pack_act_ws(x, layers[0].prec, g.rows)
-        addr, beats = await self.place(acts)
-        prog.load(Buf.ABUF, 0, addr, beats)
-        prog.sync(Unit.LOAD, Unit.EXEC)
-        abuf, end = 0, L.ceil_div(acts.shape[0] * m, align) * align
+        src = await self._place_tiles(acts)
+        stride = src[2]                # words per activation tile, for all layers
+        abuf, end = 0, acts.shape[0] * stride
         out, tile = [], 0
 
         for i, layer in enumerate(layers):
@@ -350,7 +366,7 @@ class Driver:
             if not last:
                 ngroup = g.rows * layer.out_prec.per_pe
                 assert ngroup % g.cols == 0
-                size = L.ceil_div(layer.w.shape[1], ngroup) * m
+                size = L.ceil_div(layer.w.shape[1], ngroup) * stride
                 nxt = end if end + size <= g.abuf_words else 0
                 assert nxt == end or size <= abuf, "activations exceed the ABUF"
             for n, block in enumerate(blocks):
@@ -358,13 +374,14 @@ class Driver:
                 row = None if layer.b is None else \
                     await self._bias(prog, layer.name or i, n, layer.b, tile % 2)
                 wb = await self._weights(prog, (layer.name or i, n), block)
-                self._ws_tiles(prog, layer.prec, True, abuf, wb, acc, m, kt, planes, row)
+                self._ws_tiles(prog, layer.prec, True, abuf, stride, wb, acc, m, kt, planes,
+                               row, src if i == n == 0 else None)
                 if last:
                     out.append((0, n, m, self._store_acc(prog, acc, m)))
                 else:
                     word, elem = divmod(n * g.cols, ngroup)
                     prog.sync(Unit.EXEC, Unit.STORE)
-                    prog.requant(layer.out_prec, acc, nxt + word * m, m, layer.mult, layer.shift,
+                    prog.requant(layer.out_prec, acc, nxt + word * stride, m, layer.mult, layer.shift,
                                  slot=elem // g.cols)
                     prog.push(Unit.STORE, Unit.EXEC)
                 tile += 1
