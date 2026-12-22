@@ -6,13 +6,15 @@ hardened PE tiles.
     flow/array/gen_config.py [ROWS] [COLS]     (default 32 32)
 """
 import json
+import os
 import pathlib
 import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROWS, COLS = (int(v) for v in (sys.argv[1:3] or (32, 32)))
-FINAL = HERE.parent / "pe_tile/runs/tile/final"
+TAG = os.environ.get("TILE_TAG", "signoff")
+FINAL = HERE.parent / f"pe_tile/runs/{TAG}/final"
 CHANNEL = 40   # between tiles [um]
 RING = 260     # space for skew and deskew registers [um]
 T = "pe_tile"
@@ -24,7 +26,7 @@ height = 2 * RING + nr * h + (nr - 1) * CHANNEL
 
 
 def ref(path):
-    return f"dir::../pe_tile/runs/tile/final/{path}"
+    return f"dir::../pe_tile/runs/{TAG}/final/{path}"
 
 
 corners = ("ss_100C_1v60", "tt_025C_1v80", "ff_n40C_1v95")
@@ -46,7 +48,7 @@ config = {
     "SYNTH_PARAMETERS": [f"ROWS={ROWS}", f"COLS={COLS}"],
     "USE_SLANG": True,
     "CLOCK_PORT": "clk_i",
-    "CLOCK_PERIOD": 12.5,
+    "CLOCK_PERIOD": 14,
     "MACROS": {T: macro},
     "FP_SIZING": "absolute",
     "DIE_AREA": [0, 0, round(width, 2), round(height, 2)],
@@ -54,6 +56,8 @@ config = {
     "FP_MACRO_HORIZONTAL_HALO": 5,
     "FP_MACRO_VERTICAL_HALO": 5,
     "PDN_MACRO_CONNECTIONS": [".*u_tile VPWR VGND VPWR VGND"],
+    # time the tiles with their LIB models instead of 64 extracted netlists
+    "STA_MACRO_PRIORITIZE_NL": False,
     "RUN_LINTER": False,
     # the tiles are verified on their own; magic DRC of the full array is slow
     "RUN_MAGIC_DRC": False,

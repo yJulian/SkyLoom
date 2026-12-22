@@ -10,3 +10,4 @@ __pycache__/
 *.fst
 results.xml
 obj_dir/
+/flow/array/config.json

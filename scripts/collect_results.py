@@ -23,7 +23,7 @@ KEEP = re.compile(r"^(design__(die__bbox|instance__(area|count)|instance__utiliz
                   r"(magic|klayout|route)__drc_errors?(__count)?|"
                   r"antenna__violating__(nets|pins)|route__wirelength|design__lvs_error__count|"
                   r"design__xor_difference__count)$")
-for name, run in (("pe_tile", "tile"), ("array", "array")):
+for name, run in (("pe_tile", "signoff"), ("array", "signoff")):
     metrics = ROOT / "flow" / name / "runs" / run / "final/metrics.json"
     if metrics.exists():
         m = json.loads(metrics.read_text())

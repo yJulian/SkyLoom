@@ -21,6 +21,6 @@ models:          ## Retrain the demo networks
 area:            ## Logic synthesis area of 8x8, 16x16 and 32x32
 	PDK_ROOT=$(PDK_ROOT) python3 flow/synth/area.py
 tile:            ## Harden the PE tile: RTL -> GDS with LibreLane
-	cd flow/pe_tile && librelane --pdk-root $(PDK_ROOT) --pdk sky130A --run-tag tile --overwrite config.yaml
+	cd flow/pe_tile && librelane --pdk-root $(PDK_ROOT) --pdk sky130A --run-tag signoff --overwrite config.yaml
 clean:           ## Remove simulation output
 	rm -rf sim_build .pytest_cache

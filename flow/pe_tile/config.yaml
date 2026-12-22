@@ -15,12 +15,12 @@ SLANG_ARGUMENTS: [--keep-hierarchy]
 SYNTH_HIERARCHY_MODE: deferred_flatten
 VERILOG_DEFINES: [SYNTHESIS]
 CLOCK_PORT: clk_i
-CLOCK_PERIOD: 12.5
+CLOCK_PERIOD: 14
 SYNTH_STRATEGY: AREA 0
 PNR_SDC_FILE: dir::tile.sdc
 SIGNOFF_SDC_FILE: dir::tile.sdc
-# delay cells are the smallest buffers and would be used for fanout trees
-EXTRA_EXCLUDED_CELLS: ["sky130_fd_sc_hd__clkdlybuf*"]
+# delay cells and the weakest buffer are small and would be used for fanout trees
+EXTRA_EXCLUDED_CELLS: ["sky130_fd_sc_hd__clkdlybuf*", "sky130_fd_sc_hd__dly*", "sky130_fd_sc_hd__buf_1"]
 FP_SIZING: absolute
 DIE_AREA: [0, 0, 480, 480]
 PL_TARGET_DENSITY_PCT: 70
