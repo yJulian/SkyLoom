@@ -223,6 +223,13 @@ module exec_unit
     if (rst_ni && (a_valid_o || w_load_o || drain_start_o || res_valid_i))
       assert (cfg_hist == {2{ws_q, prec_q, uns_q}}) else $error("configuration changed too late");
   end
+  // The reset tree of the array is timed with two cycles as well.
+  logic [1:0] rst_hist;
+  always_ff @(posedge clk_i) begin
+    rst_hist <= {rst_hist[0], rst_ni};
+    if (rst_ni && (a_valid_o || w_load_o || drain_start_o))
+      assert (&rst_hist) else $error("array used too early after reset");
+  end
   always_ff @(posedge clk_i)
     if (rst_ni) begin
       assert (!(res_valid_i && (inflight_empty || t.nop))) else $error("result without tile");
