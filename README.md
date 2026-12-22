@@ -36,6 +36,7 @@ You need [Verilator](https://verilator.org) (tested with 5.044) and [uv](https:/
 make venv          # python environment with cocotb
 make test N=4      # unit, integration and system tests
 make lint HOST=pcie
+make tile array    # RTL to GDS with LibreLane, takes several hours
 ```
 
 Running a product from Python takes a few lines. The driver picks the tiling, places the
@@ -62,7 +63,7 @@ signed or unsigned.
 <img src="docs/img/dataflows.svg" alt="Output stationary and weight stationary dataflow" width="900">
 
 Both modes share one adder per PE, and all connections between PEs are registered and
-local. The clock therefore does not depend on the array size.
+local, so the critical path stays inside a PE. A larger array only adds clock skew.
 
 ### Memory
 
@@ -133,26 +134,36 @@ pipeline latency between layers. They prove the data path, not the throughput.</
 
 ### Silicon
 
-**What has been taken how far:** the 4 x 4 PE tile is hardened to a DRC and LVS clean GDS.
-The complete accelerator is synthesised to SKY130 cells, but not placed and routed, and its
-timing outside the tile has not been analysed.
+**What has been taken how far:** the complete 32 x 32 PE array is a DRC and LVS clean layout
+with closed timing, built from 64 copies of a hardened 4 x 4 tile. The rest of the
+accelerator (requantisation, buffers, control, DMA) is synthesised to SKY130 cells, but not
+placed and routed, and its timing has not been analysed.
 
-<table><tr><td width="42%">
-<img src="docs/img/pe_tile.png" alt="Layout of the hardened 4 x 4 PE tile">
-</td><td>
+<table><tr>
+<td width="50%"><img src="docs/img/array.png" alt="Layout of the 32 x 32 array: 8 x 8 tiles"></td>
+<td width="50%"><img src="docs/img/pe_tile.png" alt="Layout of the 4 x 4 PE tile"></td>
+</tr><tr>
+<td align="center"><sub>32 x 32 array, 4.64 x 4.64 mm. Skew and deskew registers sit at the left, top and bottom edge.</sub></td>
+<td align="center"><sub>4 x 4 PE tile, 480 x 480 µm</sub></td>
+</tr></table>
 
-| 4 x 4 PE tile | SKY130A, `sky130_fd_sc_hd` |
-|---|---|
-| Size | 480 x 480 µm, 72 % utilisation |
-| Peak | 16 / 32 / 64 / 128 MACs per cycle |
-| Clock | 14 ns (71 MHz) in all nine corners |
-| Setup slack | +0.55 ns (ss, 100 °C, 1.60 V) |
-| Hold slack | +0.10 ns |
-| Power | 31 mW (tt, default switching activity) |
-| DRC, LVS, XOR, antenna | 0 errors |
-| Open | slew above the 0.75 ns design target on 421 pins and 5 capacitance limits in the slow corner |
+| Sign-off, SKY130A `sky130_fd_sc_hd` | 4 x 4 tile | 32 x 32 array |
+|---|---|---|
+| Size | 0.23 mm² | 21.5 mm² |
+| Peak MACs per cycle | 16 to 128 | 1024 to 8192 |
+| Clock, met in all nine corners | 14 ns (71 MHz) | 16 ns (62.5 MHz) |
+| Peak throughput at this clock | | 64 GMAC/s (A8W4) to 512 GMAC/s (A1W1) |
+| Worst setup slack | +0.55 ns | +0.05 ns |
+| Worst hold slack | +0.10 ns | +0.03 ns |
+| DRC | 0 (Magic, KLayout) | 0 (KLayout) |
+| LVS, XOR, antenna | 0 errors | 0 errors |
+| Power (tt, default activity) | 31 mW | not analysed |
+| Open: slew / capacitance limits | 421 / 5 | 278 / 99 |
 
-</td></tr></table>
+<sub>The array is timed with the LIB models of the tile. The slew limit is the 0.75 ns target of
+the flow; counts are for the worst corner. The array layout was built in resumed runs, and the
+delay cells in `flow/array/eco_hold_32x32.json` were chosen for exactly this layout. After a
+change, or a run from scratch, check hold again and update that list.</sub>
 
 Logic area after synthesis for the AXI top level, in mm² of standard cells. SRAM is
 excluded, because the open PDK has no compiler for the wide memories used here.
