@@ -1,21 +1,23 @@
 <div align="center">
 
-# PEngine
+# SkyLoom
 
 **A configurable systolic AI accelerator for heavily quantised networks,<br>from RTL to GDS on the open SKY130 process**
 
+[![CI](https://github.com/yJulian/SkyLoom/actions/workflows/ci.yml/badge.svg)](https://github.com/yJulian/SkyLoom/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 ![SystemVerilog](https://img.shields.io/badge/RTL-SystemVerilog-1f6feb)
 ![cocotb](https://img.shields.io/badge/verified%20with-cocotb%202-2ea44f)
 ![SKY130](https://img.shields.io/badge/PDK-SKY130A-b8505a)
 ![LibreLane](https://img.shields.io/badge/flow-LibreLane%203-6f42c1)
 
-<img src="docs/img/architecture.svg" alt="Block diagram of PEngine" width="900">
+<img src="docs/img/architecture.svg" alt="Block diagram of SkyLoom" width="900">
 
 </div>
 
-PEngine multiplies matrices with 1, 2, 4 and 8 bit operands on an array of 32 x 32
-processing elements. It is attached loosely, over **AXI** or **PCIe**, and works on its own
+SkyLoom weaves activations and weights through an array of 32 x 32 processing elements,
+like warp and weft on a loom, and multiplies matrices with 1, 2, 4 and 8 bit operands.
+It is attached loosely, over **AXI** or **PCIe**, and works on its own
 once the host has queued a program.
 
 - **Built for low precision.** The same PE does 1, 2, 4 or 8 MACs per cycle: up to
@@ -203,6 +205,10 @@ docs/     architecture reference, results
 
 ## Limitations
 
+- The layout of a complete 8 x 8 chip with SRAM macros (`flow/chip`) is work in progress: it
+  is placed, but not routed yet.
+- The area table was measured before the requantiser got two more pipeline stages.
+- Modules, packages and the driver still carry the working title `pengine`.
 - The driver lowers matrix products and MLPs. Convolutions have to be expressed as matrix
   products by the caller.
 - Requantisation uses one scale per layer.
