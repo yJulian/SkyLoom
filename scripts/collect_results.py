@@ -12,7 +12,7 @@ OUT = ROOT / "docs/results"
 sim = {"BENCH": [], "RESULT": []}
 for log in sorted((ROOT / "sim_build/logs").glob("*.log")):
     for tag, data in re.findall(r"(BENCH|RESULT) (\{.*\})", log.read_text()):
-        sim[tag].append(json.loads(data))
+        sim[tag].append({"run": log.stem, **json.loads(data)})
 if sim["BENCH"]:
     (OUT / "simulation.json").write_text(json.dumps(
         {"throughput": sim["BENCH"], "inference": sim["RESULT"]}, indent=1) + "\n")

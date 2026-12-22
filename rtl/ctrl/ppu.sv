@@ -82,19 +82,26 @@ module ppu
       end
     end
 
-  // ---------------------------------------------- three stage requant lanes
-  logic v1, v2, v3, l1, l2, l3;
-  logic [LANES-1:0][7:0] q3;
+  // ----------------------------------------------- five stage requant lanes
+  localparam int unsigned STAGES = 5;
+  logic [STAGES-1:0] v_q, l_q;  // valid and last step at the output of each stage
+  logic v_out, l_out;
+  logic [LANES-1:0][7:0] y;
+  assign v_out = v_q[STAGES-1];
+  assign l_out = l_q[STAGES-1];
   always_ff @(posedge clk_i or negedge rst_ni)
-    if (!rst_ni) {v1, v2, v3, l1, l2, l3} <= '0;
-    else {v1, v2, v3, l1, l2, l3} <= {!row_empty, v1, v2, step_last, l1, l2};
+    if (!rst_ni) {v_q, l_q} <= '0;
+    else begin
+      v_q <= {v_q[STAGES-2:0], !row_empty};
+      l_q <= {l_q[STAGES-2:0], step_last};
+    end
 
   for (genvar i = 0; i < LANES; i++) begin : g_lane
     ppu_lane u_lane (
-        .clk_i, .en1_i(!row_empty), .en2_i(v1), .en3_i(v2),
+        .clk_i, .en_i({v_q[STAGES-2:0], !row_empty}),
         .prec_i(cmd_i.prec), .unsigned_i(cmd_i.out_unsigned),
         .mult_i(cmd_i.mult), .shift_i(cmd_i.shift),
-        .x_i(row[32'(step_q) * LANES + i]), .y_o(q3[i]));
+        .x_i(row[32'(step_q) * LANES + i]), .y_o(y[i]));
   end
 
   // -------------------------------------------------------------- pack
@@ -105,10 +112,10 @@ module ppu
     grp = '0;
     for (int i = 0; i < LANES; i++)
       unique case (cmd_i.prec)
-        PREC_A8W4: grp[8*i+:8] = q3[i];
-        PREC_A4W4: grp[4*i+:4] = q3[i][3:0];
-        PREC_A2W2: grp[2*i+:2] = q3[i][1:0];
-        default:   grp[i]      = q3[i][0];
+        PREC_A8W4: grp[8*i+:8] = y[i];
+        PREC_A4W4: grp[4*i+:4] = y[i][3:0];
+        PREC_A2W2: grp[2*i+:2] = y[i][1:0];
+        default:   grp[i]      = y[i][0];
       endcase
     acc_d = (pk_q == '0 ? '0 : acc_q) |
             ((COLS*8)'(grp) << ((32'(pk_q) * LANES * 8) >> cmd_i.prec));
@@ -119,10 +126,10 @@ module ppu
       pk_q      <= '0;
       abuf_we_o <= 1'b0;
     end else begin
-      abuf_we_o <= v3 && l3;
-      if (v3) pk_q <= l3 ? '0 : pk_q + 1'b1;
+      abuf_we_o <= v_out && l_out;
+      if (v_out) pk_q <= l_out ? '0 : pk_q + 1'b1;
     end
-  always_ff @(posedge clk_i) if (v3) acc_q <= acc_d;
+  always_ff @(posedge clk_i) if (v_out) acc_q <= acc_d;
 
   // byte offset of the slot: slot * COLS * bits / 8
   logic [31:0] row_bytes, offs;

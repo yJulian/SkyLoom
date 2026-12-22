@@ -126,8 +126,8 @@ one program per batch of 120 images.
 
 | Network | Weights | Accuracy | Cycles per batch, AXI | PCIe |
 |---|---|---|---|---|
-| 64-64-10 | 4 bit | 97.2 % | 1282 | 1377 |
-| 64-128-128-10 | ternary | 96.7 % | 2998 | 3093 |
+| 64-64-10 | 4 bit | 97.2 % | 1286 | 1381 |
+| 64-128-128-10 | ternary | 96.7 % | 3014 | 3109 |
 
 <sub>360 test images. The networks are far too small to fill the array: most of the time is
 pipeline latency between layers. They prove the data path, not the throughput.</sub>

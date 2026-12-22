@@ -1,6 +1,7 @@
 {
  "throughput": [
   {
+   "run": "bench_axi",
    "host": "tb_pengine_axi_top",
    "dataflow": "WS",
    "prec": "A8W4",
@@ -21,6 +22,7 @@
    }
   },
   {
+   "run": "bench_axi",
    "host": "tb_pengine_axi_top",
    "dataflow": "WS",
    "prec": "A4W4",
@@ -41,6 +43,7 @@
    }
   },
   {
+   "run": "bench_axi",
    "host": "tb_pengine_axi_top",
    "dataflow": "WS",
    "prec": "A2W2",
@@ -61,6 +64,7 @@
    }
   },
   {
+   "run": "bench_axi",
    "host": "tb_pengine_axi_top",
    "dataflow": "WS",
    "prec": "A1W1",
@@ -81,6 +85,7 @@
    }
   },
   {
+   "run": "bench_axi",
    "host": "tb_pengine_axi_top",
    "dataflow": "OS",
    "prec": "A8W4",
@@ -101,6 +106,7 @@
    }
   },
   {
+   "run": "bench_axi",
    "host": "tb_pengine_axi_top",
    "dataflow": "OS",
    "prec": "A4W4",
@@ -121,6 +127,7 @@
    }
   },
   {
+   "run": "bench_axi",
    "host": "tb_pengine_axi_top",
    "dataflow": "OS",
    "prec": "A2W2",
@@ -141,6 +148,7 @@
    }
   },
   {
+   "run": "bench_axi",
    "host": "tb_pengine_axi_top",
    "dataflow": "OS",
    "prec": "A1W1",
@@ -161,6 +169,7 @@
    }
   },
   {
+   "run": "bench_pcie",
    "host": "tb_pengine_pcie_top",
    "dataflow": "WS",
    "prec": "A8W4",
@@ -181,6 +190,7 @@
    }
   },
   {
+   "run": "bench_pcie",
    "host": "tb_pengine_pcie_top",
    "dataflow": "WS",
    "prec": "A4W4",
@@ -201,6 +211,7 @@
    }
   },
   {
+   "run": "bench_pcie",
    "host": "tb_pengine_pcie_top",
    "dataflow": "WS",
    "prec": "A2W2",
@@ -221,6 +232,7 @@
    }
   },
   {
+   "run": "bench_pcie",
    "host": "tb_pengine_pcie_top",
    "dataflow": "WS",
    "prec": "A1W1",
@@ -241,6 +253,7 @@
    }
   },
   {
+   "run": "bench_pcie",
    "host": "tb_pengine_pcie_top",
    "dataflow": "OS",
    "prec": "A8W4",
@@ -261,6 +274,7 @@
    }
   },
   {
+   "run": "bench_pcie",
    "host": "tb_pengine_pcie_top",
    "dataflow": "OS",
    "prec": "A4W4",
@@ -281,6 +295,7 @@
    }
   },
   {
+   "run": "bench_pcie",
    "host": "tb_pengine_pcie_top",
    "dataflow": "OS",
    "prec": "A2W2",
@@ -301,6 +316,7 @@
    }
   },
   {
+   "run": "bench_pcie",
    "host": "tb_pengine_pcie_top",
    "dataflow": "OS",
    "prec": "A1W1",
@@ -323,6 +339,69 @@
  ],
  "inference": [
   {
+   "run": "chip_infer",
+   "model": "digits_a4w4",
+   "host": "tb_pengine_axi_top",
+   "accuracy": 0.9722,
+   "images": 360,
+   "macs": 284160,
+   "peak_macs_per_cycle": 128,
+   "cold": {
+    "cycles": 2937,
+    "array": 2400,
+    "rd_host": 140,
+    "rd_hbm": 160,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 900,
+    "store_busy": 1289,
+    "macs_per_cycle": 96.8
+   },
+   "warm": {
+    "cycles": 2782,
+    "array": 2400,
+    "rd_host": 120,
+    "rd_hbm": 0,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 123,
+    "store_busy": 1289,
+    "macs_per_cycle": 102.1
+   }
+  },
+  {
+   "run": "chip_infer",
+   "model": "digits_a2w2",
+   "host": "tb_pengine_axi_top",
+   "accuracy": 0.9667,
+   "images": 360,
+   "macs": 1551360,
+   "peak_macs_per_cycle": 256,
+   "cold": {
+    "cycles": 8788,
+    "array": 6240,
+    "rd_host": 128,
+    "rd_hbm": 416,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 2319,
+    "store_busy": 4386,
+    "macs_per_cycle": 176.5
+   },
+   "warm": {
+    "cycles": 8066,
+    "array": 6240,
+    "rd_host": 128,
+    "rd_hbm": 0,
+    "wr_host": 240,
+    "wr_hbm": 0,
+    "load_busy": 199,
+    "store_busy": 4386,
+    "macs_per_cycle": 192.3
+   }
+  },
+  {
+   "run": "infer_axi",
    "model": "digits_a4w4",
    "host": "tb_pengine_axi_top",
    "accuracy": 0.9722,
@@ -330,29 +409,30 @@
    "macs": 568320,
    "peak_macs_per_cycle": 2048,
    "cold": {
-    "cycles": 1321,
+    "cycles": 1325,
     "array": 360,
     "rd_host": 66,
     "rd_hbm": 48,
     "wr_host": 240,
     "wr_hbm": 0,
     "load_busy": 149,
-    "store_busy": 744,
-    "macs_per_cycle": 430.2
+    "store_busy": 748,
+    "macs_per_cycle": 428.9
    },
    "warm": {
-    "cycles": 1282,
+    "cycles": 1286,
     "array": 360,
     "rd_host": 60,
     "rd_hbm": 0,
     "wr_host": 240,
     "wr_hbm": 0,
     "load_busy": 63,
-    "store_busy": 744,
-    "macs_per_cycle": 443.3
+    "store_busy": 748,
+    "macs_per_cycle": 441.9
    }
   },
   {
+   "run": "infer_axi",
    "model": "digits_a2w2",
    "host": "tb_pengine_axi_top",
    "accuracy": 0.9667,
@@ -360,29 +440,30 @@
    "macs": 3102720,
    "peak_macs_per_cycle": 4096,
    "cold": {
-    "cycles": 3040,
+    "cycles": 3056,
     "array": 1080,
     "rd_host": 78,
     "rd_hbm": 144,
     "wr_host": 240,
     "wr_hbm": 0,
     "load_busy": 344,
-    "store_busy": 2227,
-    "macs_per_cycle": 1020.6
+    "store_busy": 2243,
+    "macs_per_cycle": 1015.3
    },
    "warm": {
-    "cycles": 2998,
+    "cycles": 3014,
     "array": 1080,
     "rd_host": 60,
     "rd_hbm": 0,
     "wr_host": 240,
     "wr_hbm": 0,
     "load_busy": 63,
-    "store_busy": 2227,
-    "macs_per_cycle": 1034.9
+    "store_busy": 2243,
+    "macs_per_cycle": 1029.4
    }
   },
   {
+   "run": "infer_pcie",
    "model": "digits_a4w4",
    "host": "tb_pengine_pcie_top",
    "accuracy": 0.9722,
@@ -390,29 +471,30 @@
    "macs": 568320,
    "peak_macs_per_cycle": 2048,
    "cold": {
-    "cycles": 1410,
+    "cycles": 1414,
     "array": 360,
     "rd_host": 66,
     "rd_hbm": 48,
     "wr_host": 240,
     "wr_hbm": 0,
     "load_busy": 182,
-    "store_busy": 803,
-    "macs_per_cycle": 403.1
+    "store_busy": 807,
+    "macs_per_cycle": 401.9
    },
    "warm": {
-    "cycles": 1377,
+    "cycles": 1381,
     "array": 360,
     "rd_host": 60,
     "rd_hbm": 0,
     "wr_host": 240,
     "wr_hbm": 0,
     "load_busy": 99,
-    "store_busy": 803,
-    "macs_per_cycle": 412.7
+    "store_busy": 807,
+    "macs_per_cycle": 411.5
    }
   },
   {
+   "run": "infer_pcie",
    "model": "digits_a2w2",
    "host": "tb_pengine_pcie_top",
    "accuracy": 0.9667,
@@ -420,26 +502,26 @@
    "macs": 3102720,
    "peak_macs_per_cycle": 4096,
    "cold": {
-    "cycles": 3129,
+    "cycles": 3145,
     "array": 1080,
     "rd_host": 78,
     "rd_hbm": 144,
     "wr_host": 240,
     "wr_hbm": 0,
-    "load_busy": 382,
-    "store_busy": 2286,
-    "macs_per_cycle": 991.6
+    "load_busy": 381,
+    "store_busy": 2302,
+    "macs_per_cycle": 986.6
    },
    "warm": {
-    "cycles": 3093,
+    "cycles": 3109,
     "array": 1080,
     "rd_host": 60,
     "rd_hbm": 0,
     "wr_host": 240,
     "wr_hbm": 0,
     "load_busy": 99,
-    "store_busy": 2286,
-    "macs_per_cycle": 1003.1
+    "store_busy": 2302,
+    "macs_per_cycle": 998.0
    }
   }
  ]
