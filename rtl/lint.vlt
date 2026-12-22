@@ -1,0 +1,8 @@
+`verilator_config
+// Unconnected status outputs and reserved instruction bits are intentional.
+lint_off -rule PINCONNECTEMPTY
+lint_off -rule UNUSEDSIGNAL
+// rst_ni is only sampled synchronously by assertions.
+lint_off -rule SYNCASYNCNET
+// `dstep < r` is constant for row 0.
+lint_off -rule UNSIGNED -file "*systolic_array.sv"
