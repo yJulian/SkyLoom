@@ -11,3 +11,4 @@ __pycache__/
 results.xml
 obj_dir/
 /flow/array/config.json
+/flow/chip/config.json
