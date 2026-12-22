@@ -11,6 +11,7 @@ rtl/mem/accum_buffer.sv
 rtl/dma/burst_split.sv
 rtl/dma/load_unit.sv
 rtl/dma/store_unit.sv
+rtl/ctrl/ppu_lane.sv
 rtl/ctrl/ppu.sv
 rtl/ctrl/exec_unit.sv
 rtl/ctrl/dispatcher.sv

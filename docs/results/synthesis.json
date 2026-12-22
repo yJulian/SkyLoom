@@ -1,0 +1,53 @@
+{
+  "blocks": {
+    "pe_tile": {
+      "area_um2": 125520,
+      "cells": 12528
+    },
+    "ppu_lane": {
+      "area_um2": 35131,
+      "cells": 3657
+    }
+  },
+  "configs": {
+    "8x8": {
+      "area_mm2": {
+        "accumulator": 0.0516,
+        "array": 0.5342,
+        "buffers": 0.0036,
+        "control": 0.2132,
+        "dma": 0.0886,
+        "ppu": 0.3103
+      },
+      "logic_mm2": 1.202,
+      "cells": 109091,
+      "sram_kib": 32.0
+    },
+    "16x16": {
+      "area_mm2": {
+        "accumulator": 0.1009,
+        "array": 2.1267,
+        "buffers": 0.0067,
+        "control": 0.215,
+        "dma": 0.1321,
+        "ppu": 0.6156
+      },
+      "logic_mm2": 3.197,
+      "cells": 302192,
+      "sram_kib": 64.0
+    },
+    "32x32": {
+      "area_mm2": {
+        "accumulator": 0.1995,
+        "array": 8.4875,
+        "buffers": 0.0128,
+        "control": 0.2166,
+        "dma": 0.2205,
+        "ppu": 1.2267
+      },
+      "logic_mm2": 10.364,
+      "cells": 997133,
+      "sram_kib": 128.0
+    }
+  }
+}

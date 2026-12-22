@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker></defs>
+<rect width="1120" height="330" rx="14" fill="#ffffff"/>
+<text x="560" y="34" font-size="18" fill="#1f2937" font-weight="600" text-anchor="middle">One PE, one cycle: two 8 bit containers in, one dot product out</text>
+<text x="156" y="80" font-size="17" fill="#1f2937" font-weight="600" text-anchor="middle">A8W4</text>
+<rect x="40.0" y="100" width="232.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="156.0" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">a0</text>
+<rect x="40" y="156" width="116" height="40" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="98.0" y="181.0" font-size="12" fill="#1f2937" font-weight="600" text-anchor="middle">unused</text>
+<rect x="156" y="156" width="116" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="214.0" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">w0</text>
+<text x="156" y="238" font-size="22" fill="#1f2937" font-weight="600" text-anchor="middle">1 MAC</text>
+<text x="156" y="262" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">8 b x 4 b</text>
+<text x="424" y="80" font-size="17" fill="#1f2937" font-weight="600" text-anchor="middle">A4W4</text>
+<rect x="308.0" y="100" width="116.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="366.0" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">a1</text>
+<rect x="424.0" y="100" width="116.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="482.0" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">a0</text>
+<rect x="308.0" y="156" width="116.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="366.0" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">w1</text>
+<rect x="424.0" y="156" width="116.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="482.0" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">w0</text>
+<text x="424" y="238" font-size="22" fill="#1f2937" font-weight="600" text-anchor="middle">2 MACs</text>
+<text x="424" y="262" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">4 b x 4 b</text>
+<text x="692" y="80" font-size="17" fill="#1f2937" font-weight="600" text-anchor="middle">A2W2</text>
+<rect x="576.0" y="100" width="58.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="605.0" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">a3</text>
+<rect x="634.0" y="100" width="58.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="663.0" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">a2</text>
+<rect x="692.0" y="100" width="58.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="721.0" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">a1</text>
+<rect x="750.0" y="100" width="58.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="779.0" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">a0</text>
+<rect x="576.0" y="156" width="58.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="605.0" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">w3</text>
+<rect x="634.0" y="156" width="58.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="663.0" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">w2</text>
+<rect x="692.0" y="156" width="58.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="721.0" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">w1</text>
+<rect x="750.0" y="156" width="58.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="779.0" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">w0</text>
+<text x="692" y="238" font-size="22" fill="#1f2937" font-weight="600" text-anchor="middle">4 MACs</text>
+<text x="692" y="262" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">2 b x 2 b</text>
+<text x="960" y="80" font-size="17" fill="#1f2937" font-weight="600" text-anchor="middle">A1W1</text>
+<rect x="844.0" y="100" width="29.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="858.5" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">7</text>
+<rect x="873.0" y="100" width="29.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="887.5" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">6</text>
+<rect x="902.0" y="100" width="29.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="916.5" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">5</text>
+<rect x="931.0" y="100" width="29.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="945.5" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">4</text>
+<rect x="960.0" y="100" width="29.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="974.5" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">3</text>
+<rect x="989.0" y="100" width="29.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="1003.5" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">2</text>
+<rect x="1018.0" y="100" width="29.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="1032.5" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">1</text>
+<rect x="1047.0" y="100" width="29.0" height="40" rx="4" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="1061.5" y="125.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">0</text>
+<rect x="844.0" y="156" width="29.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="858.5" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">7</text>
+<rect x="873.0" y="156" width="29.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="887.5" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">6</text>
+<rect x="902.0" y="156" width="29.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="916.5" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">5</text>
+<rect x="931.0" y="156" width="29.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="945.5" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">4</text>
+<rect x="960.0" y="156" width="29.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="974.5" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">3</text>
+<rect x="989.0" y="156" width="29.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="1003.5" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">2</text>
+<rect x="1018.0" y="156" width="29.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="1032.5" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">1</text>
+<rect x="1047.0" y="156" width="29.0" height="40" rx="4" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="1061.5" y="181.0" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">0</text>
+<text x="960" y="238" font-size="22" fill="#1f2937" font-weight="600" text-anchor="middle">8 MACs</text>
+<text x="960" y="262" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">XNOR + popcount</text>
+<text x="560" y="306" font-size="13.5" fill="#5b6675" font-weight="400" text-anchor="middle">Peak of the 32 x 32 array: 1024 / 2048 / 4096 / 8192 MACs per cycle. 8 bit weights run as two A8W4 passes.</text>
+</svg>

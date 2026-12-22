@@ -48,10 +48,16 @@ module pe
          {a_valid_i, a_first_i, swap_i, w_load_i, drain_i};
   end
 
-  assign w_op = cfg_ws_i ? w_act_q : w_i;
+  // Local copy of the configuration: keeps the global nets lightly loaded. The
+  // extra cycle is covered because operands follow a change much later.
+  logic       ws_q, uns_q;
+  logic [1:0] prec_q;
+  always_ff @(posedge clk_i) {ws_q, uns_q, prec_q} <= {cfg_ws_i, cfg_a_unsigned_i, cfg_prec_i};
+
+  assign w_op = ws_q ? w_act_q : w_i;
 
   mac_dot u_mac (
-      .prec_i(cfg_prec_i), .a_unsigned_i(cfg_a_unsigned_i),
+      .prec_i(prec_q), .a_unsigned_i(uns_q),
       .a_i(a_i), .w_i(w_op), .p_o(prod_d)
   );
 
@@ -60,13 +66,13 @@ module pe
       a_q    <= a_i;
       prod_q <= prod_d;
     end
-    if (w_load_i || (a_valid_i && !cfg_ws_i)) w_sh_q <= w_i;
+    if (w_load_i || (a_valid_i && !ws_q)) w_sh_q <= w_i;
     if (swap_i) w_act_q <= w_sh_q;
   end
 
   // one adder shared by both dataflows
   logic signed [PSUM_W-1:0] add_base;
-  assign add_base = cfg_ws_i ? psum_i : (first_q ? '0 : psum_q);
+  assign add_base = ws_q ? psum_i : (first_q ? '0 : psum_q);
 
   always_ff @(posedge clk_i) begin
     if (drain_q) psum_q <= psum_i;

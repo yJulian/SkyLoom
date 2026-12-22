@@ -104,7 +104,11 @@ module systolic_array
 
   for (genvar tr = 0; tr < NTR; tr++) begin : g_tr
     for (genvar tc = 0; tc < NTC; tc++) begin : g_tc
+`ifdef PENGINE_TILE_MACRO
+      pe_tile u_tile (  // hardened 4 x 4 macro
+`else
       pe_tile #(.TR(TILE_R), .TC(TILE_C)) u_tile (
+`endif
           .clk_i, .rst_ni, .cfg_ws_i, .cfg_prec_i, .cfg_a_unsigned_i,
           .a_i      (a_h[tc][tr*TILE_R+:TILE_R]),
           .a_valid_i(v_h[tc][tr*TILE_R+:TILE_R]),

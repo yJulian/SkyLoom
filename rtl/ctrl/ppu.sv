@@ -89,32 +89,12 @@ module ppu
     if (!rst_ni) {v1, v2, v3, l1, l2, l3} <= '0;
     else {v1, v2, v3, l1, l2, l3} <= {!row_empty, v1, v2, step_last, l1, l2};
 
-  logic signed [8:0] hi, lo;
-  always_comb begin
-    unique case (cmd_i.prec)
-      PREC_A8W4: {hi, lo} = cmd_i.out_unsigned ? {9'sd255, 9'sd0} : {9'sd127, -9'sd128};
-      PREC_A4W4: {hi, lo} = cmd_i.out_unsigned ? {9'sd15, 9'sd0} : {9'sd7, -9'sd8};
-      default:   {hi, lo} = cmd_i.out_unsigned ? {9'sd3, 9'sd0} : {9'sd1, -9'sd2};
-    endcase
-  end
-
   for (genvar i = 0; i < LANES; i++) begin : g_lane
-    logic signed [31:0] x;
-    logic signed [48:0] prod, scaled;
-    logic signed [49:0] rnd;
-    assign x   = row[32'(step_q) * LANES + i];
-    // adding the last bit shifted out rounds half up
-    assign rnd = $signed({prod, 1'b0}) >>> cmd_i.shift;
-    always_ff @(posedge clk_i) begin
-      if (!row_empty) prod <= x * $signed({1'b0, cmd_i.mult});
-      if (v1) scaled <= 49'((rnd + 50'sd1) >>> 1);
-      if (v2) begin
-        if (cmd_i.prec == PREC_A1W1) q3[i] <= {7'b0, ~scaled[48]};
-        else if (scaled > 49'(hi)) q3[i] <= hi[7:0];
-        else if (scaled < 49'(lo)) q3[i] <= lo[7:0];
-        else q3[i] <= scaled[7:0];
-      end
-    end
+    ppu_lane u_lane (
+        .clk_i, .en1_i(!row_empty), .en2_i(v1), .en3_i(v2),
+        .prec_i(cmd_i.prec), .unsigned_i(cmd_i.out_unsigned),
+        .mult_i(cmd_i.mult), .shift_i(cmd_i.shift),
+        .x_i(row[32'(step_q) * LANES + i]), .y_o(q3[i]));
   end
 
   // -------------------------------------------------------------- pack

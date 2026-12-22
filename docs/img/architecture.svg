@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker></defs>
+<rect width="1120" height="640" rx="14" fill="#ffffff"/>
+<rect x="24" y="60" width="150" height="130" rx="8" fill="#e8edf4" stroke="#7c8da5" stroke-width="1.5"/>
+<text x="99.0" y="103.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Host</text>
+<text x="99.0" y="122.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">AXI4-Lite + AXI4</text>
+<text x="99.0" y="141.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">or</text>
+<text x="99.0" y="160.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">PCIe endpoint</text>
+<rect x="24" y="330" width="150" height="90" rx="8" fill="#e8edf4" stroke="#7c8da5" stroke-width="1.5"/>
+<text x="99.0" y="362.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">HBM</text>
+<text x="99.0" y="381.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">AXI4, 512 bit</text>
+<text x="99.0" y="400.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">(simulated)</text>
+<rect x="206" y="24" width="890" height="592" rx="12" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="220" y="46" font-size="13" fill="#5b6675" font-weight="600" text-anchor="start">pengine_core</text>
+<rect x="236" y="60" width="170" height="70" rx="8" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="321.0" y="91.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">CSR</text>
+<text x="321.0" y="110.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">instructions, irq, perf</text>
+<rect x="446" y="60" width="300" height="70" rx="8" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="596.0" y="91.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Dispatcher</text>
+<text x="596.0" y="110.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">3 queues, 4 dependency token counters</text>
+<rect x="236" y="200" width="170" height="90" rx="8" fill="#e3f3e6" stroke="#4c9a5f" stroke-width="1.5"/>
+<text x="321.0" y="232.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Load unit</text>
+<text x="321.0" y="251.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">4 commands in flight</text>
+<text x="321.0" y="270.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">1 beat / cycle</text>
+<rect x="236" y="460" width="170" height="90" rx="8" fill="#e3f3e6" stroke="#4c9a5f" stroke-width="1.5"/>
+<text x="321.0" y="501.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Store unit</text>
+<text x="321.0" y="520.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">AXI write bursts</text>
+<rect x="806" y="60" width="200" height="70" rx="8" fill="#fdf0d5" stroke="#c8963e" stroke-width="1.5"/>
+<text x="906.0" y="91.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Execute unit</text>
+<text x="906.0" y="110.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">weight preload + stream</text>
+<rect x="446" y="330" width="130" height="90" rx="8" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="511.0" y="362.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">ABUF</text>
+<text x="511.0" y="381.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">32 KiB</text>
+<text x="511.0" y="400.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">256 bit</text>
+<rect x="646" y="180" width="260" height="60" rx="8" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="776.0" y="206.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">WBUF</text>
+<text x="776.0" y="225.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">64 KiB, 256 bit</text>
+<rect x="646" y="290" width="260" height="170" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="776.0" y="353.0" font-size="17" fill="#1f2937" font-weight="600" text-anchor="middle">Systolic array</text>
+<text x="776.0" y="372.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">32 x 32 PEs, WS / OS</text>
+<text x="776.0" y="391.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">1 / 2 / 4 / 8 bit activations</text>
+<text x="776.0" y="410.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">1 / 2 / 4 bit weights</text>
+<rect x="646" y="505" width="260" height="76" rx="8" fill="#dcebfa" stroke="#3f7cb8" stroke-width="1.5"/>
+<text x="776.0" y="530.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">Accumulator</text>
+<text x="776.0" y="549.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">32 KiB, 1024 bit, two halves</text>
+<text x="776.0" y="568.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">32 bit add, shift, bias</text>
+<rect x="446" y="505" width="130" height="76" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="511.0" y="539.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">PPU</text>
+<text x="511.0" y="558.0" font-size="12.5" fill="#5b6675" font-weight="400" text-anchor="middle">scale, clamp, pack</text>
+<path d="M174 95 L232 95" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M406 95 L442 95" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<path d="M746 95 L802 95" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<path d="M596 130 L596 156 L321 156 L321 196" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)" stroke-dasharray="4 4"/>
+<path d="M956 130 L956 375 L910 375" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)" stroke-dasharray="4 4"/>
+<path d="M174 165 L200 165 L200 235 L232 235" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M174 355 L218 355 L218 262 L232 262" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M406 210 L642 210" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M406 262 L511 262 L511 326" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M576 375 L642 375" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M776 240 L776 286" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M776 460 L776 501" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M642 543 L580 543" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M511 505 L511 424" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M776 581 L776 600 L321 600 L321 554" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M446 400 L321 400 L321 456" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M232 520 L99 520 L99 424" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<path d="M232 490 L190 490 L190 178 L178 178" fill="none" stroke="#1f2937" stroke-width="4" marker-end="url(#a)"/>
+<text x="600" y="200" font-size="12" fill="#5b6675" font-weight="400" text-anchor="middle">weights</text>
+<text x="452" y="254" font-size="12" fill="#5b6675" font-weight="400" text-anchor="middle">activations</text>
+<text x="530" y="470" font-size="12" fill="#5b6675" font-weight="400" text-anchor="start">next</text>
+<text x="530" y="486" font-size="12" fill="#5b6675" font-weight="400" text-anchor="start">layer</text>
+<text x="470" y="593" font-size="12" fill="#5b6675" font-weight="400" text-anchor="middle">raw results</text>
+<text x="1080" y="598" font-size="12" fill="#5b6675" font-weight="400" text-anchor="end">thick = data, dashed = control</text>
+</svg>

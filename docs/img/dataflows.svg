@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker></defs>
+<rect width="1120" height="470" rx="14" fill="#ffffff"/>
+<text x="285" y="36" font-size="19" fill="#1f2937" font-weight="600" text-anchor="middle">Output stationary (OS)</text>
+<text x="285" y="58" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">sums stay in the PE, best for long K</text>
+<rect x="150" y="130" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="191.0" y="162.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">&#931; a&#183;w</text>
+<path d="M232 157 L264 157" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M191 184 L191 214" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="268" y="130" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="309.0" y="162.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">&#931; a&#183;w</text>
+<path d="M350 157 L382 157" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M309 184 L309 214" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="386" y="130" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="427.0" y="162.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">&#931; a&#183;w</text>
+<path d="M427 184 L427 214" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="150" y="218" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="191.0" y="250.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">&#931; a&#183;w</text>
+<path d="M232 245 L264 245" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M191 272 L191 302" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="268" y="218" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="309.0" y="250.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">&#931; a&#183;w</text>
+<path d="M350 245 L382 245" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M309 272 L309 302" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="386" y="218" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="427.0" y="250.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">&#931; a&#183;w</text>
+<path d="M427 272 L427 302" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="150" y="306" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="191.0" y="338.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">&#931; a&#183;w</text>
+<path d="M232 333 L264 333" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="268" y="306" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="309.0" y="338.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">&#931; a&#183;w</text>
+<path d="M350 333 L382 333" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="386" y="306" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="427.0" y="338.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">&#931; a&#183;w</text>
+<path d="M112 157 L146 157" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<text x="104" y="162" font-size="15" fill="#3f7cb8" font-weight="600" text-anchor="end">a</text>
+<path d="M112 245 L146 245" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<text x="104" y="250" font-size="15" fill="#3f7cb8" font-weight="600" text-anchor="end">a&#160;&#183;</text>
+<path d="M112 333 L146 333" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<text x="104" y="338" font-size="15" fill="#3f7cb8" font-weight="600" text-anchor="end">a&#160;&#183;&#160;&#183;</text>
+<path d="M191 100 L191 126" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<text x="191" y="92" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M191 360 L191 392" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<text x="191" y="412" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">drain</text>
+<path d="M309 100 L309 126" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<text x="309" y="92" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M309 360 L309 392" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<text x="309" y="412" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">drain</text>
+<path d="M427 100 L427 126" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<text x="427" y="92" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M427 360 L427 392" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<text x="427" y="412" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">drain</text>
+<text x="835" y="36" font-size="19" fill="#1f2937" font-weight="600" text-anchor="middle">Weight stationary (WS)</text>
+<text x="835" y="58" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">weights stay in the PE, best for large batches</text>
+<rect x="700" y="130" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="741.0" y="162.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M782 157 L814 157" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M741 184 L741 214" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="818" y="130" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="859.0" y="162.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M900 157 L932 157" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M859 184 L859 214" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="936" y="130" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="977.0" y="162.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M977 184 L977 214" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="700" y="218" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="741.0" y="250.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M782 245 L814 245" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M741 272 L741 302" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="818" y="218" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="859.0" y="250.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M900 245 L932 245" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<path d="M859 272 L859 302" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="936" y="218" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="977.0" y="250.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M977 272 L977 302" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<rect x="700" y="306" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="741.0" y="338.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M782 333 L814 333" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="818" y="306" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="859.0" y="338.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M900 333 L932 333" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="936" y="306" width="82" height="54" rx="8" fill="#f6dfe0" stroke="#b8505a" stroke-width="1.5"/>
+<text x="977.0" y="338.0" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">w</text>
+<path d="M662 157 L696 157" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<text x="654" y="162" font-size="15" fill="#3f7cb8" font-weight="600" text-anchor="end">a</text>
+<path d="M662 245 L696 245" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<text x="654" y="250" font-size="15" fill="#3f7cb8" font-weight="600" text-anchor="end">a&#160;&#183;</text>
+<path d="M662 333 L696 333" fill="none" stroke="#3f7cb8" stroke-width="2" marker-end="url(#a)"/>
+<text x="654" y="338" font-size="15" fill="#3f7cb8" font-weight="600" text-anchor="end">a&#160;&#183;&#160;&#183;</text>
+<path d="M741 100 L741 126" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)" stroke-dasharray="4 4"/>
+<text x="741" y="92" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">w (preload)</text>
+<path d="M741 360 L741 392" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<text x="741" y="412" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">psum</text>
+<path d="M859 100 L859 126" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)" stroke-dasharray="4 4"/>
+<text x="859" y="92" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">w (preload)</text>
+<path d="M859 360 L859 392" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<text x="859" y="412" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">psum</text>
+<path d="M977 100 L977 126" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)" stroke-dasharray="4 4"/>
+<text x="977" y="92" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle">w (preload)</text>
+<path d="M977 360 L977 392" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+<text x="977" y="412" font-size="13" fill="#5b6675" font-weight="400" text-anchor="middle">psum</text>
+<text x="285" y="446" font-size="13" fill="#1f2937" font-weight="400" text-anchor="middle">drain overlaps the next tile: K + ROWS - 1 cycles</text>
+<text x="835" y="446" font-size="13" fill="#1f2937" font-weight="400" text-anchor="middle">shadow registers hide the weight load: M cycles if M &gt; 2 ROWS</text>
+</svg>
