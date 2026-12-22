@@ -3,7 +3,9 @@
 // (macro access + output register).
 //
 // Synthesis:
-//   PENGINE_SKY130_SRAM  map to sky130_sram_2kbyte_1rw1r_32x512_8 macros
+//   PENGINE_SKY130_SRAM  map to the OpenRAM macros of the SKY130 PDK: 256 x 32
+//                        up to 256 words, 512 x 32 above. Read data appears after
+//                        the falling clock edge.
 //   PENGINE_SRAM_BBOX    leave an empty module (logic-only area reports)
 //   neither              register based memory
 module sram_1r1w #(
@@ -29,22 +31,41 @@ endmodule
 
 `ifdef PENGINE_SKY130_SRAM
   localparam int unsigned NW = WIDTH / 32;
-  localparam int unsigned ND = (DEPTH + 511) / 512;
+  localparam int unsigned MD = DEPTH > 256 ? 512 : 256;  // words per macro
+  localparam int unsigned MA = $clog2(MD);
+  localparam int unsigned ND = (DEPTH + MD - 1) / MD;
   localparam int unsigned BW = ND > 1 ? $clog2(ND) : 1;
   logic [ND-1:0][WIDTH-1:0] dout;
   logic [BW-1:0] wsel, rsel, rsel_q;
-  logic [8:0] wa, ra;
-  assign wa   = 9'(waddr_i);
-  assign ra   = 9'(raddr_i);
-  assign wsel = ND > 1 ? BW'(32'(waddr_i) >> 9) : '0;
-  assign rsel = ND > 1 ? BW'(32'(raddr_i) >> 9) : '0;
+  logic [MA-1:0] wa, ra;
+  assign wa   = MA'(waddr_i);
+  assign ra   = MA'(raddr_i);
+  assign wsel = ND > 1 ? BW'(32'(waddr_i) >> MA) : '0;
+  assign rsel = ND > 1 ? BW'(32'(raddr_i) >> MA) : '0;
   for (genvar d = 0; d < ND; d++) begin : g_d
+    logic csb_w, csb_r;
+    assign csb_w = !(we_i && wsel == BW'(d));
+    assign csb_r = !(re_i && rsel == BW'(d));
     for (genvar w = 0; w < NW; w++) begin : g_w
-      sky130_sram_2kbyte_1rw1r_32x512_8 u_macro (
-          .clk0(clk_i), .csb0(!(we_i && wsel == BW'(d))), .web0(1'b0),
-          .wmask0(wbe_i[4*w+:4]), .addr0(wa), .din0(wdata_i[32*w+:32]), .dout0(),
-          .clk1(clk_i), .csb1(!(re_i && rsel == BW'(d))), .addr1(ra), .dout1(dout[d][32*w+:32])
-      );
+      if (MD == 512) begin : g_2k
+        sky130_sram_2kbyte_1rw1r_32x512_8
+`ifndef SYNTHESIS
+            #(.VERBOSE(0))
+`endif
+            u_macro (
+            .clk0(clk_i), .csb0(csb_w), .web0(1'b0), .wmask0(wbe_i[4*w+:4]), .addr0(wa),
+            .din0(wdata_i[32*w+:32]), .dout0(),
+            .clk1(clk_i), .csb1(csb_r), .addr1(ra), .dout1(dout[d][32*w+:32]));
+      end else begin : g_1k
+        sky130_sram_1kbyte_1rw1r_32x256_8
+`ifndef SYNTHESIS
+            #(.VERBOSE(0))
+`endif
+            u_macro (
+            .clk0(clk_i), .csb0(csb_w), .web0(1'b0), .wmask0(wbe_i[4*w+:4]), .addr0(wa),
+            .din0(wdata_i[32*w+:32]), .dout0(),
+            .clk1(clk_i), .csb1(csb_r), .addr1(ra), .dout1(dout[d][32*w+:32]));
+      end
     end
   end
   always_ff @(posedge clk_i) begin

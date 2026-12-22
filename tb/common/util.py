@@ -7,13 +7,14 @@ from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, RisingEdge
 
 SEED = int(os.environ.get("PENGINE_SEED", "1"))
+PERIOD = int(os.environ.get("PENGINE_CLK_NS", "2"))  # SRAM macros need a realistic clock
 
 
 def rng(salt=0):
     return np.random.default_rng([SEED, salt])
 
 
-async def start(dut, clk="clk_i", rst="rst_ni", period=2):
+async def start(dut, clk="clk_i", rst="rst_ni", period=PERIOD):
     """Starts the clock and applies reset. All other inputs must be set before."""
     cocotb.start_soon(Clock(getattr(dut, clk), period, unit="ns").start())
     getattr(dut, rst).value = 0

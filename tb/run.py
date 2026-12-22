@@ -19,6 +19,10 @@ SMALL = dict(ROWS=8, COLS=8, DATA_W=128, ABUF_WORDS=256, WBUF_WORDS=512, ACC_ROW
 WIDE = dict(ROWS=8, COLS=8, DATA_W=512, ABUF_WORDS=512, WBUF_WORDS=512, ACC_ROWS=128)
 RECT = dict(ROWS=8, COLS=16, DATA_W=256, ABUF_WORDS=256, WBUF_WORDS=512, ACC_ROWS=64)
 FULL = {}  # 32 x 32, 512 bit
+# The configuration of flow/chip, simulated with the SRAM macros of the PDK
+CHIP = dict(ROWS=8, COLS=8, DATA_W=128, ABUF_WORDS=1024, WBUF_WORDS=2048, ACC_ROWS=512)
+PDK_ROOT = pathlib.Path(os.environ.get("PDK_ROOT", pathlib.Path.home() / ".ciel"))
+MACROS = sorted((PDK_ROOT / "sky130A/libs.ref/sky130_sram_macros/verilog").glob("*kbyte_1rw1r_32x*.v"))
 
 UNIT = [
     ("mac_dot", "mac_dot", {}, "tb.unit.test_mac_dot"),
@@ -48,21 +52,27 @@ SYSTEM = [
     ("infer_axi", "tb_pengine_axi_top", FULL, "tb.system.test_inference"),
     ("infer_pcie", "tb_pengine_pcie_top", FULL, "tb.system.test_inference"),
 ]
+CHIP_TESTS = [
+    ("chip_datapath", "tb_pengine_axi_top", CHIP, DATAPATH),
+    ("chip_infer", "tb_pengine_axi_top", CHIP, "tb.system.test_inference"),
+]
 
 
-def build(top, params, waves):
+def build(top, params, waves, macros=False):
     """Compiles one configuration. Tests with the same configuration share it."""
-    key = "_".join([top, *(f"{k.lower()}{v}" for k, v in params.items())] + ["waves"] * waves)
+    key = "_".join([top, *(f"{k.lower()}{v}" for k, v in params.items())]
+                   + ["macros"] * macros + ["waves"] * waves)
     out = ROOT / "sim_build" / key
     out.mkdir(parents=True, exist_ok=True)
     runner = get_runner("verilator")
     with open(out / ".lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         runner.build(
-            sources=[ROOT / "sim/verilator.vlt", *RTL, *SIM], hdl_toplevel=top, parameters=params,
+            sources=[ROOT / "sim/verilator.vlt", *(MACROS if macros else []), *RTL, *SIM],
+            defines={"PENGINE_SKY130_SRAM": 1} if macros else {}, hdl_toplevel=top, parameters=params,
             build_dir=out, waves=waves, timescale=("1ns", "1ps"), log_file=out / "build.log",
             build_args=["-Wno-fatal", "-Wno-lint", "-Wno-SYNCASYNCNET", "--assert", "-O3",
-                        "--x-assign", "unique", "--x-initial", "unique",
+                        *(["--timing"] if macros else []), "--x-assign", "unique", "--x-initial", "unique",
                         # many small files compile in parallel
                         "-j", os.environ.get("PENGINE_JOBS", "4"),
                         "--output-split", "5000", "--output-split-cfuncs", "500",
@@ -70,14 +80,14 @@ def build(top, params, waves):
     return runner, out
 
 
-def simulate(name, top, params, module):
+def simulate(name, top, params, module, macros=False):
     waves = bool(int(os.environ.get("WAVES", "0")))
-    runner, out = build(top, params, waves)
+    runner, out = build(top, params, waves, macros)
     logs = ROOT / "sim_build/logs"
     logs.mkdir(exist_ok=True)
     results = runner.test(
         hdl_toplevel=top, test_module=module, build_dir=out, test_dir=logs, waves=waves,
-        plusargs=["+verilator+rand+reset+2"], results_xml=str(logs / f"{name}.xml"),
+        plusargs=["+verilator+rand+reset+2"], extra_env={"PENGINE_CLK_NS": "20"} if macros else {}, results_xml=str(logs / f"{name}.xml"),
         log_file=logs / f"{name}.log")
     total, failed = get_results(results)
     assert total and not failed, f"{failed} of {total} tests failed, see sim_build/logs/{name}.log"
@@ -96,3 +106,9 @@ def test_integration(cfg):
 @pytest.mark.parametrize("cfg", SYSTEM, ids=[c[0] for c in SYSTEM])
 def test_system(cfg):
     simulate(*cfg)
+
+
+@pytest.mark.skipif(not MACROS, reason="SKY130 SRAM models not found, set PDK_ROOT")
+@pytest.mark.parametrize("cfg", CHIP_TESTS, ids=[c[0] for c in CHIP_TESTS])
+def test_chip(cfg):
+    simulate(*cfg, macros=True)
