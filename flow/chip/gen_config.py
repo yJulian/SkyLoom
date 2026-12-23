@@ -74,6 +74,15 @@ for r in range(2):
         put("pe_tile", f"u_core.u_array.g_tr[{r}].g_tc[{c}].u_tile", tiles_x + c * pitch_x,
             (bottom + top) / 2 - (pitch_y + 480) / 2 + (1 - r) * pitch_y)
 
+# Wire load for all estimates before the extraction, fitted per layer to the extracted chip
+# (median error 1 to 2 %). The default from the tech LEF ignores coupling and is 2.3 times too
+# low, so every repair step believed in wires that were far too light. pF/um and kohm/um.
+RC_FIT = {"min": ((0.171, 0.146, 0.205, 0.171, 0.270), (0.769, 0.763, 0.139, 0.130, 0.018)),
+          "nom": ((0.194, 0.160, 0.234, 0.184, 0.280), (0.970, 0.943, 0.209, 0.190, 0.040)),
+          "max": ((0.201, 0.182, 0.242, 0.194, 0.300), (1.314, 1.205, 0.307, 0.264, 0.072))}
+LAYERS_RC = {f"{x}_*": {f"met{k + 1}": {"cap": round(cap[k] / 1000, 7), "res": round(res[k] / 1000, 7)}
+                        for k in range(5)} for x, (cap, res) in RC_FIT.items()}
+
 corners = ("ss_100C_1v60", "tt_025C_1v80", "ff_n40C_1v95")
 sram = PDK / "libs.ref/sky130_sram_macros"
 macros = {m: dict(gds=[str(sram / f"gds/{m}.gds")], lef=[str(sram / f"lef/{m}.lef")],
@@ -97,7 +106,7 @@ config = {
     "SYNTH_PARAMETERS": [f"{k}={v}" for k, v in PARAMS.items()],
     "USE_SLANG": True,
     "CLOCK_PORT": "clk",
-    "CLOCK_PERIOD": 20,
+    "CLOCK_PERIOD": 22,
     "PNR_SDC_FILE": "dir::chip.sdc",
     "SIGNOFF_SDC_FILE": "dir::chip.sdc",
     "EXTRA_EXCLUDED_CELLS": ["sky130_fd_sc_hd__clkdlybuf*", "sky130_fd_sc_hd__dly*", "sky130_fd_sc_hd__buf_1"],
@@ -115,17 +124,29 @@ config = {
     "CTS_SINK_CLUSTERING_SIZE": 16,
     "CTS_SINK_CLUSTERING_MAX_DIAMETER": 60,
     "CTS_OBSTRUCTION_AWARE": True,
-    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.3,
-    # 30 % margin (default) does not converge between the macros. A small rest of overflow is
-    # left to the detailed router; the final DRC decides.
-    "GRT_ADJUSTMENT": 0.1,
+    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.15,
+    # The router avoids the last overflow with detours of several mm, which ruins the timing.
+    # No margin and few iterations keep the wires short; the detailed router copes with the
+    # small rest of overflow.
+    "GRT_ADJUSTMENT": 0.0,
     "GRT_ALLOW_CONGESTION": True,
-    "GRT_OVERFLOW_ITERS": 30,
+    "GRT_OVERFLOW_ITERS": 10,
+    # Diodes from the global router crash OpenROAD (GRT-0183), and the repair loop of the
+    # detailed router reroutes the whole chip and does not converge. So: jumpers only,
+    # the rest is fixed with eco_diodes.py.
+    "GRT_ANTENNA_REPAIR_JUMPER_ONLY": True,
+    "DRT_ANTENNA_REPAIR_ITERS": 0,
+    "LAYERS_RC": LAYERS_RC,
+    # Slew and load are repaired with the real routes, after the clock tree exists.
+    "RUN_POST_GRT_DESIGN_REPAIR": True,
     "RUN_POST_GRT_RESIZER_TIMING": True,
-    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.4,
+    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.15,
     "GRT_RESIZER_FIX_HOLD_FIRST": True,
     "STA_MACRO_PRIORITIZE_NL": False,
     "RUN_LINTER": False,
+    # The stream of magic has stray top cells from the SRAMs, which stops the KLayout DRC. XOR
+    # proves that both streams are identical.
+    "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout",
     "RUN_MAGIC_DRC": False,  # the macros are abstract in magic, KLayout checks the full GDS
 }
 
