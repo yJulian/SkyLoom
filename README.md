@@ -138,8 +138,9 @@ pipeline latency between layers. They prove the data path, not the throughput.</
 
 **What has been taken how far:** the complete 32 x 32 PE array is a DRC and LVS clean layout
 with closed timing, built from 64 copies of a hardened 4 x 4 tile. The rest of the
-accelerator (requantisation, buffers, control, DMA) is synthesised to SKY130 cells, but not
-placed and routed, and its timing has not been analysed.
+accelerator (requantisation, buffers, control, DMA) is synthesised to SKY130 cells at this size,
+but not placed and routed, and its timing has not been analysed. A smaller 8 x 8 chip with
+everything on it is being laid out, see below.
 
 <table><tr>
 <td width="50%"><img src="docs/img/array.png" alt="Layout of the 32 x 32 array: 8 x 8 tiles"></td>
@@ -166,6 +167,16 @@ placed and routed, and its timing has not been analysed.
 the flow; counts are for the worst corner. The array layout was built in resumed runs, and the
 delay cells in `flow/array/eco_hold_32x32.json` were chosen for exactly this layout. After a
 change, or a run from scratch, check hold again and update that list.</sub>
+
+**The complete 8 x 8 chip** (`flow/chip`): 4 PE tiles, 40 KiB of OpenRAM macros (with twice the
+accumulator depth of the table below), all logic and the AXI interface on 3.7 x 3.7 mm. The picture shows the real placement, coloured by function.
+Routing and sign-off are still in progress.
+
+<img src="docs/img/floorplan_8x8.png" alt="Floorplan of the 8 x 8 chip, coloured by function: PE tiles in the middle, weight buffer at the top, activation buffer on the left, accumulators at the bottom, control on the right" width="900">
+
+<sub>Logic cells lose their module names in synthesis; they get the colour of the unit they are
+connected to most strongly, so borders between units are an estimate.
+Drawn by `scripts/render_floorplan.py`.</sub>
 
 Logic area after synthesis for the AXI top level, in mm² of standard cells. SRAM is
 excluded, because the open PDK has no compiler for the wide memories used here.

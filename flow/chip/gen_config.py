@@ -66,11 +66,13 @@ for k, column in enumerate(([acc[12], *abuf[0:2]], [acc[13], *abuf[2:4]])):
     for m, name in column:
         put(m, name, x + SIZE[R2K][0] - SIZE[m][0], y)
         y += SIZE[m][1] + (top - bottom - h1 - 2 * h2) / 2
-pitch, tiles_x = 540, EDGE + 2 * (SIZE[R2K][0] + CHANNEL) + 180
+# The lanes between the tiles carry their inner pins and all crossing nets: 60 um were too
+# narrow, global routing never got rid of the overflow there.
+pitch_x, pitch_y, tiles_x = 720, 660, EDGE + 2 * (SIZE[R2K][0] + CHANNEL) + 180
 for r in range(2):
     for c in range(2):
-        put("pe_tile", f"u_core.u_array.g_tr[{r}].g_tc[{c}].u_tile", tiles_x + c * pitch,
-            (bottom + top) / 2 - (pitch + 480) / 2 + (1 - r) * pitch)
+        put("pe_tile", f"u_core.u_array.g_tr[{r}].g_tc[{c}].u_tile", tiles_x + c * pitch_x,
+            (bottom + top) / 2 - (pitch_y + 480) / 2 + (1 - r) * pitch_y)
 
 corners = ("ss_100C_1v60", "tt_025C_1v80", "ff_n40C_1v95")
 sram = PDK / "libs.ref/sky130_sram_macros"
@@ -114,6 +116,11 @@ config = {
     "CTS_SINK_CLUSTERING_MAX_DIAMETER": 60,
     "CTS_OBSTRUCTION_AWARE": True,
     "PL_RESIZER_HOLD_SLACK_MARGIN": 0.3,
+    # 30 % margin (default) does not converge between the macros. A small rest of overflow is
+    # left to the detailed router; the final DRC decides.
+    "GRT_ADJUSTMENT": 0.1,
+    "GRT_ALLOW_CONGESTION": True,
+    "GRT_OVERFLOW_ITERS": 30,
     "RUN_POST_GRT_RESIZER_TIMING": True,
     "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.4,
     "GRT_RESIZER_FIX_HOLD_FIRST": True,
