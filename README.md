@@ -172,9 +172,9 @@ excluded, because the open PDK has no compiler for the wide memories used here.
 
 | Array | Cells | PE array | Requantisation | Buffers' logic, control, DMA | Logic total | SRAM |
 |---|---|---|---|---|---|---|
-| 8 x 8 | 109 k | 0.53 | 0.31 | 0.36 | **1.20** | 32 KiB |
-| 16 x 16 | 302 k | 2.13 | 0.62 | 0.45 | **3.20** | 64 KiB |
-| 32 x 32 | 997 k | 8.49 | 1.23 | 0.65 | **10.36** | 128 KiB |
+| 8 x 8 | 112 k | 0.53 | 0.33 | 0.36 | **1.22** | 32 KiB |
+| 16 x 16 | 308 k | 2.13 | 0.66 | 0.45 | **3.24** | 64 KiB |
+| 32 x 32 | 1009 k | 8.49 | 1.32 | 0.65 | **10.46** | 128 KiB |
 
 With the 2 KiB OpenRAM macros available for SKY130, 128 KiB would add roughly 18 mm².
 
@@ -207,7 +207,6 @@ docs/     architecture reference, results
 
 - The layout of a complete 8 x 8 chip with SRAM macros (`flow/chip`) is work in progress: it
   is placed, but not routed yet.
-- The area table was measured before the requantiser got two more pipeline stages.
 - Modules, packages and the driver still carry the working title `pengine`.
 - The driver lowers matrix products and MLPs. Convolutions have to be expressed as matrix
   products by the caller.
