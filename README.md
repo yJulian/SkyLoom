@@ -170,9 +170,20 @@ change, or a run from scratch, check hold again and update that list.</sub>
 
 **The complete 8 x 8 chip** (`flow/chip`): 4 PE tiles, 40 KiB of OpenRAM macros (with twice the
 accumulator depth of the table below), all logic and the AXI interface on 3.7 x 3.7 mm. The picture shows the real placement, coloured by function.
-Routing and sign-off are still in progress.
+It is routed, sign-off is still in progress.
 
 <img src="docs/img/floorplan_8x8.png" alt="Floorplan of the 8 x 8 chip, coloured by function: PE tiles in the middle, weight buffer at the top, activation buffer on the left, accumulators at the bottom, control on the right" width="900">
+
+Intermediate state, with wires extracted from the layout:
+
+| 8 x 8 chip | Now | Still to do |
+|---|---|---|
+| Clock | 22 ns (45 MHz), setup met in all nine corners (worst slack +0.045 ns) | check again on the final layout |
+| Hold | missed by up to 0.06 ns at 12 endpoints, fast corners only | 38 delay cells inserted, to be verified |
+| Routing | 2 shorts left | removed by the last routing run |
+| Antenna | 1179 violating nets, 39 after two rounds of diodes | two more rounds |
+| DRC, LVS, XOR | clean on an earlier trial layout with the same floorplan | repeat on the final layout |
+| Slew / capacitance limits | 1401 / 1005 over the limit (worst corner) | review |
 
 <sub>Logic cells lose their module names in synthesis; they get the colour of the unit they are
 connected to most strongly, so borders between units are an estimate.
@@ -217,7 +228,7 @@ docs/     architecture reference, results
 ## Limitations
 
 - The layout of a complete 8 x 8 chip with SRAM macros (`flow/chip`) is work in progress: it
-  is placed, but not routed yet.
+  is routed, but not signed off yet.
 - Modules, packages and the driver still carry the working title `pengine`.
 - The driver lowers matrix products and MLPs. Convolutions have to be expressed as matrix
   products by the caller.

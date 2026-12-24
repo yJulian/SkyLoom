@@ -1,0 +1,182 @@
+[
+ {
+  "target": "_102789_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_102933_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105464_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105227_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105465_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "u_core.u_acc.g_bank[0].u_bank.g_ch[1].u_sram.g_d[0].g_w[1].g_1k.u_macro/din0[6]",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1",
+  "placement": [
+   3024.5,
+   622.88
+  ]
+ },
+ {
+  "target": "_105475_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105476_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "u_core.u_acc.g_bank[0].u_bank.g_ch[1].u_sram.g_d[0].g_w[1].g_1k.u_macro/din0[10]",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1",
+  "placement": [
+   3132.6,
+   573.92
+  ]
+ },
+ {
+  "target": "_100300_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105469_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105473_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105458_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105477_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105482_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "u_core.u_acc.g_bank[0].u_bank.g_ch[1].u_sram.g_d[0].g_w[1].g_1k.u_macro/addr0[6]",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1",
+  "placement": [
+   3096.26,
+   263.84
+  ]
+ },
+ {
+  "target": "_103989_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_103951_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "u_core.u_acc.g_bank[0].u_bank.g_ch[1].u_sram.g_d[0].g_w[1].g_1k.u_macro/din0[8]",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1",
+  "placement": [
+   3049.34,
+   633.76
+  ]
+ },
+ {
+  "target": "u_core.u_acc.g_bank[0].u_bank.g_ch[1].u_sram.g_d[0].g_w[1].g_1k.u_macro/addr0[5]",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1",
+  "placement": [
+   3096.72,
+   255.68
+  ]
+ },
+ {
+  "target": "_105466_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105463_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105166_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105459_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_098655_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "u_core.u_acc.g_bank[0].u_bank.g_ch[1].u_sram.g_d[0].g_w[1].g_1k.u_macro/din0[5]",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1",
+  "placement": [
+   3013.46,
+   612.0
+  ]
+ },
+ {
+  "target": "_103941_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "u_core.u_acc.g_bank[0].u_bank.g_ch[1].u_sram.g_d[0].g_w[1].g_1k.u_macro/din0[15]",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1",
+  "placement": [
+   3066.36,
+   606.56
+  ]
+ },
+ {
+  "target": "_104095_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_103934_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_104953_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105484_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105472_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105179_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_101529_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105157_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105467_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ },
+ {
+  "target": "_105470_/D",
+  "buffer": "sky130_fd_sc_hd__dlygate4sd1_1"
+ }
+]
