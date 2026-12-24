@@ -137,11 +137,12 @@ config = {
     "GRT_ANTENNA_REPAIR_JUMPER_ONLY": True,
     "DRT_ANTENNA_REPAIR_ITERS": 0,
     "LAYERS_RC": LAYERS_RC,
-    # Slew and load are repaired with the real routes, after the clock tree exists.
-    "RUN_POST_GRT_DESIGN_REPAIR": True,
     "RUN_POST_GRT_RESIZER_TIMING": True,
     "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.15,
     "GRT_RESIZER_FIX_HOLD_FIRST": True,
+    # Without this no hold buffer is inserted anywhere once the worst setup slack is below the
+    # margin, not even in shift registers with 20 ns to spare. Setup is repaired afterwards.
+    "GRT_RESIZER_ALLOW_SETUP_VIOS": True,
     "STA_MACRO_PRIORITIZE_NL": False,
     "RUN_LINTER": False,
     # The stream of magic has stray top cells from the SRAMs, which stops the KLayout DRC. XOR

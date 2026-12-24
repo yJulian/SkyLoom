@@ -12,3 +12,4 @@ results.xml
 obj_dir/
 /flow/array/config.json
 /flow/chip/config.json
+flow/chip/out.def
